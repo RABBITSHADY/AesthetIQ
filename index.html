@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在同一组 AI 生成的护肤品海报中，比较真实预计算的美学分和局部风险热图，亲自决定用哪张主图。">
+<title>AesthetIQ · AIGC 图像智能质检与优选平台</title>
+<link rel="icon" href="assets/logo/mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="assets/cases/scores.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><img src="assets/logo/mark.svg" alt="">AesthetIQ</a>
+<nav><a href="#home">产品介绍</a><a href="#compare">案例体验</a><a href="#architecture">系统架构</a></nav>
+<span class="tag">预计算案例</span></div></header>
+<main class="wrap" id="home">
+<section class="hero">
+<div class="intro"><div class="eyebrow">AIGC 图像智能质检与优选平台</div>
+<h1>从一组候选图中<br>选出<span>更好的那张</span></h1>
+<p>比较同一商品的不同创意，放大检查容易忽略的细节。模型按美学评分排序，营销团队做最后的选择。</p>
+<div class="actions"><a class="button main" href="#compare">体验多图优选</a><a class="button" href="#architecture">查看系统架构</a></div>
+<small>本页仅展示预计算结果，无需登录或上传文件。</small>
+</div>
+<figure><div class="stage" id="cover"></div><div class="picker"><div id="thumbs" aria-label="切换候选图"></div><button id="coverHeat" aria-pressed="false">风险热图</button></div></figure>
+</section>
+<section class="compare" id="compare">
+<div class="eyebrow">电商主图优选 · AI 生成示例</div>
+<h2>高山植萃系列</h2>
+<p>同一提示词生成的三张虚构精华瓶海报。瓶口、滴管和水面反光，哪一处最影响你的选择？</p>
+<div class="tools"><div class="segment"><button id="original" aria-pressed="true">原图</button><button id="heat" aria-pressed="false">风险热图</button></div>
+<label id="opacity" hidden>透明度 <input id="alpha" type="range" min="0" max="100" value="38"><output id="percent">38%</output></label>
+<div id="scale" hidden>0 <i></i> <span id="high"></span></div><button id="reset" hidden>显示全部</button></div>
+<div id="grid"></div>
+<div id="decision" aria-live="polite"></div>
+<div class="notes"><p>美学分按模型原始分数乘 100 展示，排名按未舍入值计算。勾选两张可单独对比，点击图片可放大。</p>
+<p>热图由模型的 7 × 7 局部响应插值显示。三图共用从零到本组峰值的色标。暖色代表相对较高的响应，需回看原图判断。响应值不等于缺陷概率。</p></div>
+</section>
+<section id="architecture"><div class="eyebrow">平台设计</div><h2>从素材接入到人工复核</h2>
+<p>私有工作台接收图片和提示词，业务系统管理任务，服务端评价引擎产生分数和局部响应。公开案例站只读取已生成的展示文件。</p>
+<div class="segment"><button data-diagram="workflow" aria-pressed="true">业务流程</button><button data-diagram="system" aria-pressed="false">系统架构</button></div>
+<a class="drawing" href="assets/architecture/workflow.svg" target="_blank" rel="noopener" aria-label="打开原始矢量图"><img src="assets/architecture/workflow.svg" alt="业务流程图" loading="lazy"></a>
+<small>点击图示可在新窗口查看原始矢量图。</small></section>
+</main>
+<dialog><form method="dialog"><button>关闭</button></form><div id="zoom"></div><p>移动查看局部细节，按 Esc 或点击关闭。</p></dialog>
+<footer><div class="wrap bar"><b>AesthetIQ</b><span>AI 生成示例 · 虚构商品 · 非商业研究展示</span></div></footer>
+</body></html>

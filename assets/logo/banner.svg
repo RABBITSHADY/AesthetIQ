@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" width="1200" height="256">
+<title>AesthetIQ · AIGC 图像智能质检与优选平台</title>
+<rect width="1200" height="256" rx="24" fill="#103e36"/>
+<g transform="translate(48 45) scale(2.15)"><path d="M8 34 21 10h6L13.8 34zM21 34l8.5-15.5L39 36h-6.1l-3.5-6.4-2.6 4.4Z" fill="#c5f68d"/><circle cx="34.5" cy="12" r="3.5" fill="white"/></g>
+<text x="158" y="120" fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="74" letter-spacing="-3">AesthetIQ</text>
+<text x="66" y="191" fill="#d3ecdf" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="29" letter-spacing="2">AIGC 图像智能质检与优选平台</text>
+<g stroke="#7fb099" stroke-width="2" fill="none"><rect x="815" y="56" width="132" height="150" rx="13" transform="rotate(-13 881 131)"/><rect x="969" y="56" width="132" height="150" rx="13" transform="rotate(13 1035 131)"/></g>
+<rect x="884" y="40" width="148" height="172" rx="16" fill="#c5f68d"/><g stroke="#103e36" stroke-width="5" stroke-linecap="round" fill="none"><path d="M912 93V68h25m42 0h25v25m0 65v25h-25m-42 0h-25v-25"/><path d="m934 126 16 16 33-35" stroke-width="9"/></g>
+</svg>
