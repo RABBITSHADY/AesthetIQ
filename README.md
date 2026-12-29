@@ -1,18 +1,28 @@
 # <img src="assets/logo/mark.svg" width="32" alt=""> AesthetIQ
 
-电商团队如何从同一条提示词生成的几张图里，选出能放标题、看清商品、通过品牌复核的主图？
+设计师交了三张图，运营要一个活动横幅、一张商品主图和一张社媒海报。AesthetIQ 把选图、试排与人工复核放在同一份提案里。
 
-**[打开选片台](https://rabbitshady.github.io/AesthetIQ/)**　[业务流程与系统架构](https://rabbitshady.github.io/AesthetIQ/#architecture)　[评分说明](https://rabbitshady.github.io/AesthetIQ/#guide)　[English](README_EN.md)
+**[制作版位提案](https://rabbitshady.github.io/AesthetIQ/)**　[三图质检](https://rabbitshady.github.io/AesthetIQ/#compare)　[业务流程与系统架构](https://rabbitshady.github.io/AesthetIQ/#architecture)　[评分说明](https://rabbitshady.github.io/AesthetIQ/#guide)　[English](README_EN.md)
+
+[![活动横幅试排，原图、文案和确认进度](assets/screenshots/studio.jpg)](https://rabbitshady.github.io/AesthetIQ/)
+
+## 从一张横幅做起
+
+1. 在横幅上拖动照片，把标题从左侧移到右侧。观察文字是否遮住滴管，打开热图对照原图的局部响应。
+2. 为横幅、主图与海报分别选择原图。三个版位独立调整取景和文案。采用模型首选以外的版本时，写下改选理由。
+3. 打开「提案清单」查看三版效果。未确认时可以打印草稿，全部确认后可以导出 JSON。改动某一版后，只有该版需要重新确认。
+
+裁切、文字和版位是设计预览。模型只评价原图。清单保留每个版位的原文件名、裁切位置、文案和人工决定，便于下一位审核人核对。
 
 ## 高山植萃系列
 
-[![并排对比三张精华液主图，查看美学分、风险热图和文案留白](assets/screenshots/selection.jpg)](https://rabbitshady.github.io/AesthetIQ/)
+[![并排对比三张精华液主图，查看美学分、风险热图和文案留白](assets/screenshots/selection.jpg)](https://rabbitshady.github.io/AesthetIQ/#compare)
 
 [候选 A · 81.24](assets/cases/serum-01.jpg)　[候选 B · 80.69](assets/cases/serum-02.jpg)　[候选 C · 80.57](assets/cases/serum-03.jpg)
 
 A 和 B 只差 **0.55 分**。如果运营要求活动标题改放右侧，原先的第一名还合适吗？
 
-1. 打开「排版预览」，把文案从左移到右。观察标题与瓶肩、滴管的相对位置。
+1. 进入[三图质检](https://rabbitshady.github.io/AesthetIQ/#compare)，打开「排版预览」，把文案从左移到右。观察标题与瓶肩、滴管的相对位置。
 2. 在「全部候选」中选「A 与 B」。切换「风险热图」，用「同步放大」对照原图检查瓶口和倒影。
 3. 选一张主图，打开「选图记录」写下理由。若都不合适，取消选择并填写退回理由。可打印或另存为 PDF。
 

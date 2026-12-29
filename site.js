@@ -124,7 +124,8 @@ function markThumb() {
 }
 grid.addEventListener('scroll', markThumb, { passive: true });
 function display() {
-  const index = grid.childElementCount === 3 && mobile.matches ? activeIndex() : Math.max(0,rank.indexOf(picked));
+  const index =
+    grid.childElementCount === 3 && mobile.matches ? activeIndex() : Math.max(0, rank.indexOf(picked));
   const scope = shown(),
     two = scope.length === 2;
   all('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
@@ -152,7 +153,8 @@ function display() {
       return card;
     }),
   );
-  if (mobile.matches && !two) grid.scrollLeft = grid.children[index].offsetLeft - grid.firstChild.offsetLeft;
+  if (mobile.matches && !two)
+    grid.scrollLeft = grid.children[index].offsetLeft - grid.firstChild.offsetLeft;
   markThumb();
   const [a, b] = scope;
   $('gap').textContent =
@@ -317,6 +319,7 @@ $('record').onclick = $('review').onclick = () => {
 };
 $('reason').oninput = update;
 function preparePaper() {
+  if (!$('studio').hidden) return renderProposal($('paper'));
   const strip = el('div', 'strip');
   strip.append(...receiptImages(false));
   const decision =
@@ -355,19 +358,27 @@ $('legendPhotos').replaceChildren(
   }),
 );
 function navigate() {
-  const tab = ['#architecture', '#guide'].includes(location.hash) ? location.hash : '#compare';
+  const tab = ['#architecture', '#guide', '#compare'].includes(location.hash) ? location.hash : '#studio';
+  $('summaryList').hidden = tab !== '#studio';
+  $('record').hidden = tab === '#studio';
   all('main>section').forEach((s) => (s.hidden = '#' + s.id !== tab));
   all('nav a').forEach((a) =>
     a.hash === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'),
   );
   document.title =
     'AesthetIQ — ' +
-    { '#architecture': '电商营销素材质检与优选', '#guide': '评估说明', '#compare': '电商主图优选' }[tab];
+    {
+      '#studio': '电商素材提案',
+      '#architecture': '电商营销素材质检与优选',
+      '#guide': '评估说明',
+      '#compare': '电商主图优选',
+    }[tab];
   window.scrollTo(0, 0);
 }
 window.onhashchange = navigate;
 window.addEventListener('load', () => {
   if (location.hash) window.scrollTo(0, 0);
 });
+const renderProposal = setupStudio();
 display();
 navigate();

@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="AesthetIQ 面向电商团队的 AIGC 图像质检与优选平台。并排比较三张商品主图，检查局部响应与文案留白，记录人工复核决定。"
+      content="AesthetIQ 面向电商团队的 AIGC 图像质检与优选平台。针对三个投放版位制作提案，对照真实预计算热图，记录复核意见。"
     />
-    <title>AesthetIQ — 电商主图优选</title>
+    <title>AesthetIQ — 电商素材提案</title>
     <link rel="icon" href="assets/logo/mark.svg" />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="studio.css" />
     <script defer src="assets/cases/scores.js"></script>
+    <script defer src="studio.js"></script>
     <script defer src="site.js"></script>
   </head>
   <body>
@@ -48,11 +50,12 @@
     </svg>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#compare" aria-label="AesthetIQ 选片台"
+        <a class="brand" href="#studio" aria-label="AesthetIQ 版位提案"
           ><img src="assets/logo/mark.svg" width="34" height="34" alt="" />AesthetIQ</a
         >
         <nav aria-label="主导航">
-          <a href="#compare">选片台</a><a href="#architecture">解决方案</a><a href="#guide">评估说明</a>
+          <a href="#studio">版位提案</a><a href="#compare">三图质检</a><a href="#architecture">解决方案</a
+          ><a href="#guide">评估说明</a>
         </nav>
         <div class="end">
           <a
@@ -70,14 +73,134 @@
             </svg>
             <span>GitHub</span></a
           >
-          <button id="record" class="solid">
+          <button id="summaryList" class="solid" hidden>
+            <svg><use href="#i-review" /></svg>提案清单<span id="approvedCount">0/3</span></button
+          ><button id="record" class="solid">
             <svg><use href="#i-review" /></svg>选图记录
           </button>
         </div>
       </div>
     </header>
     <main class="wrap">
-      <section id="compare" aria-labelledby="caseTitle">
+      <section id="studio" aria-labelledby="studioTitle">
+        <div class="art-head">
+          <div class="art-name">
+            <h1 id="studioTitle">高山植萃系列</h1>
+            <span>电商素材提案</span>
+          </div>
+          <a href="#guide" class="case-tag"
+            ><svg><use href="#i-info" /></svg>三张原创 AI 图 · 原图预计算评分</a
+          >
+        </div>
+        <div class="design-desk">
+          <div class="lighttable">
+            <div class="formats" role="group" aria-label="投放版位">
+              <button data-format="0">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="1.5" /></svg
+                >活动横幅<small>16:9</small>
+              </button>
+              <button data-format="1">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5" /></svg
+                >商品主图<small>1:1</small>
+              </button>
+              <button data-format="2">
+                <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5" /></svg
+                >社媒海报<small>4:5</small>
+              </button>
+              <button
+                id="mapLayer"
+                title="在版面上叠加原图热图"
+                aria-label="原图热图"
+                aria-pressed="false"
+              >
+                <svg><use href="#i-heat" /></svg><span>热图</span>
+              </button>
+              <button id="expandArt" title="放大预览" aria-label="放大预览">
+                <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
+              </button>
+            </div>
+            <div id="mockup"></div>
+            <div id="contact" role="group" aria-label="选择当前版位的候选图"></div>
+            <div class="desk-note">
+              <span id="feedback"></span
+              ><a id="inspectSource" href="#compare">对比风险热图 <span>↗</span></a>
+            </div>
+          </div>
+          <aside class="properties" aria-label="提案设置">
+            <div class="prop-top">
+              <h2>版式设置</h2>
+              <button id="resetStyle">
+                <svg viewBox="0 0 24 24"><path d="M4 9A8 8 0 1 1 5 17M4 4v5h5" /></svg>还原版式
+              </button>
+            </div>
+            <div class="fields">
+              <label class="field-title" for="copyTitle">主标题<span id="titleN"></span></label>
+              <input
+                id="copyTitle"
+                type="text"
+                maxlength="10"
+                placeholder="不填则隐藏标题"
+                autocomplete="off"
+              />
+              <label class="field-title" for="copySub">副标题<span id="subN"></span></label>
+              <input
+                id="copySub"
+                type="text"
+                maxlength="16"
+                placeholder="不填则隐藏副标题"
+                autocomplete="off"
+              />
+              <div class="align-row">
+                <div class="segments" role="group" aria-label="标题位置">
+                  <button data-align="left">
+                    <svg viewBox="0 0 24 24"><path d="M3 5h18M3 10h11M3 15h18M3 20h11" /></svg>居左
+                  </button>
+                  <button data-align="right">
+                    <svg viewBox="0 0 24 24"><path d="M3 5h18M10 10h11M3 15h18M10 20h11" /></svg>居右
+                  </button>
+                </div>
+                <div class="swatches" role="group" aria-label="文字颜色">
+                  <button data-tone="white" aria-label="白色" title="白色"></button
+                  ><button data-tone="ink" aria-label="墨绿" title="墨绿"></button>
+                </div>
+              </div>
+              <div id="cropArea">
+                <label class="field-title" for="anchor"
+                  ><span id="anchorLabel">取景位置</span><output id="anchorVal"></output
+                ></label>
+                <input type="range" min="0" max="100" step="1" id="anchor" />
+              </div>
+              <div class="signoff">
+                <label for="why" class="field-title">选图理由<span id="whyHelp"></span></label>
+                <textarea
+                  id="why"
+                  maxlength="80"
+                  rows="2"
+                  placeholder="记录商品展示、标题留白或品牌要求"
+                ></textarea>
+                <div id="notice" role="status"></div>
+                <button id="approve" class="solid"></button>
+                <button id="advance"></button>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="studio-foot">
+          <div>
+            <h2>同一款商品，三个投放位置</h2>
+            <p>
+              在横幅上拖动照片给标题留出空间，再打开热图检查商品细节。文案和裁切不参与评分。切换版位后，分别选择原图和调整文案。改选时请说明理由。
+            </p>
+          </div>
+          <div>
+            <h2>把选择交给下一位审核人</h2>
+            <p>
+              每个版位单独确认。改图或改字后需重新确认。提案清单会保留原图编号、预计算美学分和人工意见，刷新页面前请保存。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="compare" aria-labelledby="caseTitle" hidden>
         <div class="head">
           <div>
             <div class="context">电商主图优选<span></span>预计算案例</div>
@@ -137,7 +260,8 @@
         </div>
         <div class="handoff" id="handoff" hidden>
           <span id="status" aria-live="polite"></span>
-          <button id="review" class="solid">填写复核意见</button>
+          <button id="sendToStudio">用于当前版位</button
+          ><button id="review" class="solid">填写复核意见</button>
         </div>
         <section class="intro">
           <h2>同一款精华液，主图怎么选？</h2>
@@ -295,6 +419,29 @@
       <div class="reportEnd">
         <small>按选项暂存意见，刷新后清空。</small
         ><button id="print" class="solid">打印 / 保存 PDF</button>
+      </div>
+    </dialog>
+    <dialog id="artModal" aria-label="放大预览">
+      <div class="modalbar">
+        <h2 id="artCaption"></h2>
+        <button data-close aria-label="关闭预览">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="bigArt"></div>
+    </dialog>
+    <dialog id="proposal" aria-labelledby="propLabel">
+      <div class="modalbar">
+        <h2 id="propLabel">提案清单</h2>
+        <button data-close aria-label="关闭清单">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <p id="propState"></p>
+      <div id="propItems"></div>
+      <div class="propActions">
+        <small>仅本页暂存，刷新前请保存</small><button id="saveJSON">导出 JSON</button
+        ><button id="proposalPDF" class="solid">打印 / 保存 PDF</button>
       </div>
     </dialog>
     <section id="paper" hidden></section>
